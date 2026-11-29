@@ -13,25 +13,43 @@ left the spot at the end of the countdown.
 
 **Hardware Components & Pinouts:**
 -digital pin 0: entrance gate sensor
+
 -digital pin 1: exit gate sensor
+
 -digital pin 2: spot two sensor
+
 -digital pin 3: spot one sensor
+
 -digital pin 4: entrance green LED
+
 -digital pin 5: entrance red LED
+
 -digital pin 6: spot one green LED
+
 -digital pin 7: spot one red LED
+
 -digital pin 8: spot two green LED
+
 -digital pin 9: spot two red LED
+
 -digital pin 10: spot one alarm LED
+
 -digital pin 11: exit gate servo motor
+
 -digital pin 12: entrance gate servo motor
+
 -digital pin 13: spot two alarm LED
 
 -analog pin A0: entrance display SDA
+
 -analog pin A1: entrance display SCL
+
 -analog pin A2: spot one display SDA
+
 -analog pin A3: spot one display SCL
+
 -analog pin A4: spot two display SDA
+
 -analog pin A5: spot two display SCL
 
 --------------------------------------------------------------------------------------------------------
