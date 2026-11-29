@@ -9,7 +9,6 @@ left the spot at the end of the countdown.
 
 --------------------------------------------------------------------------------------------------------
 --------------------------------------------------------------------------------------------------------
---------------------------------------------------------------------------------------------------------
 
 **Hardware Components & Pinouts:**
 -digital pin 0: entrance gate sensor
@@ -41,6 +40,7 @@ left the spot at the end of the countdown.
 -digital pin 13: spot two alarm LED
 
 
+
 -analog pin A0: entrance display SDA
 
 -analog pin A1: entrance display SCL
@@ -55,7 +55,6 @@ left the spot at the end of the countdown.
 
 --------------------------------------------------------------------------------------------------------
 --------------------------------------------------------------------------------------------------------
---------------------------------------------------------------------------------------------------------
 
 **Global Variables:**
 - volatile int spotsAvailable: this integer represent the number of spots avaiable in the parking garage. This number starts at 2 and can only ever be 2, 1, or 0.
@@ -68,7 +67,6 @@ left the spot at the end of the countdown.
 
 --------------------------------------------------------------------------------------------------------
 --------------------------------------------------------------------------------------------------------
---------------------------------------------------------------------------------------------------------
 
 **RTOS Tasks:**
 - exitGateTask(): Priotity 3 (highest): Polls exit gate sensor to open the servo motor gate when a car is detected, increase the spots available count, call the entranceLEDUpdate and entranceDisplayUpdate functions to ensure the LEDs and screen reflect how many spots are available, then close the servo motor gate. This task also doesn’t allow the exit gate motor to open if no cars have entered the garage yet. This function uses the traditional *pvParameters that all RTOS tasks use.
@@ -78,7 +76,6 @@ left the spot at the end of the countdown.
 
 --------------------------------------------------------------------------------------------------------
 --------------------------------------------------------------------------------------------------------
---------------------------------------------------------------------------------------------------------
 
 **Synchronization Components:**
 - We used two mutexes to protect shared resources from multiple tasks trying access at the same time. We used a spotsAvailableMutex to ensure that only one task was making a change to spotsAvaiable count at a time. We also used a displayMutex to ensure that only one tasks was trying to write to an I2C display at a time to keep from data being corrupted as it's trying to be written.
@@ -86,14 +83,12 @@ left the spot at the end of the countdown.
 
 --------------------------------------------------------------------------------------------------------
 --------------------------------------------------------------------------------------------------------
----------------------------------------------------------------------------------------------------------
 
 **How the Interrupts tasks work:**
 - The Arduino Uno R4 only allows for 2 external interrupt pins, so we chose the spot sensors to be the interrupt-driven tasks. The interrupts allow the task to only be executed when the sensor detects a change in the spot state.
 - In the setup, the binary semaphore that are talked about in the previous section are attached to the corresponding interrupt pins and CHANGE is passed as the third argument to trigger an ISR on any change in the sensor state.
 - When a sensor detects a car entering or exiting a spot (i.e. sensor changes from high to low or low to high), the corresponding ISR is started. Inside the ISR, the corresponding binary semaphore is given back and this allows the task to take the semaphore and start execution. If the semaphore isn't available (the sensor state hasn't changed) the task will stay blocked until the semaphore becomes available.
-
---------------------------------------------------------------------------------------------------------
+ 
 --------------------------------------------------------------------------------------------------------
 --------------------------------------------------------------------------------------------------------
 
@@ -105,13 +100,11 @@ The explanations of how we found these libraries and learned what they meant is 
 
 --------------------------------------------------------------------------------------------------------
 --------------------------------------------------------------------------------------------------------
---------------------------------------------------------------------------------------------------------
 
 **Servo Functions (from Servo.h):**
 - attach(pin): Connects a servo object to a digital pin on the MCU.
 - servoMotor.write(value): Tells your servoMotor (whatever name you gave it) to rotate to a certain angle that matches the degree value passed as an argument.
 
---------------------------------------------------------------------------------------------------------
 --------------------------------------------------------------------------------------------------------
 --------------------------------------------------------------------------------------------------------
 
@@ -125,7 +118,6 @@ The explanations of how we found these libraries and learned what they meant is 
 - print(val): Allows a number or string to be put onto the display buffer at the location set using setCursor(x,y).
 - sendBuffer(): Clears the previous pixels on the display and load the new data that was written to the buffer onto the display.
 
---------------------------------------------------------------------------------------------------------
 --------------------------------------------------------------------------------------------------------
 --------------------------------------------------------------------------------------------------------
 
