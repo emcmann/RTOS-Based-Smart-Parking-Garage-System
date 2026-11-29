@@ -40,6 +40,7 @@ left the spot at the end of the countdown.
 
 -digital pin 13: spot two alarm LED
 
+
 -analog pin A0: entrance display SDA
 
 -analog pin A1: entrance display SCL
