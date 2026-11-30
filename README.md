@@ -123,6 +123,8 @@ The explanations of how we found these libraries and learned what they meant is 
 - setCursor(x,y): Position the screen cursor at a specific location for printing something. In our case, we used this to print the spotsAvailable varaible because it wasn't possible to use drawStr(x,y,s) for this.
 - print(val): Allows a number or string to be put onto the display buffer at the location set using setCursor(x,y).
 - sendBuffer(): Clears the previous pixels on the display and load the new data that was written to the buffer onto the display.
+- U8G2_SSD1306_128X64_NONAME_F_SW_I2C displayName(U8G2_R0, A1, A0, U8X8_PIN_NONE) : This line is used to create the display objects. The idea came from an example in the display library. This line specifcally uses I2C with software as defined by "_SW_" and then "A1, A0" indicate the pins that are connected to the displays SDA and SCL.
+- U8G2_SSD1306_128X64_NONAME_F_HW_I2C spotTwoDisplay(U8G2_R0, U8X8_PIN_NONE) : This does the same thing as the line above, but because this display is connected to the analog pins that are wired to the SDA and SCL of the MCU, we can used the hardware option, as degined by "_HW_" and then we don't need to pass the analog pins that are connected by the MCU knows what pins are connected to the SDA and SCL hardware.
 
 --------------------------------------------------------------------------------------------------------
 --------------------------------------------------------------------------------------------------------
