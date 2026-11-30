@@ -15,6 +15,33 @@ left the spot at the end of the countdown.
 - U8g2lib library that is used to control the displays, like initializing them, changing the font and character positioning, and writing to them. This library is named U8g2 by oliver and can be downloaded directly from the Arduino IDE.
 --------------------------------------------------------------------------------------------------------
 --------------------------------------------------------------------------------------------------------
+**VERY IMPORTANT: Changes to RTOSConfig file to prevent errors with xSemaphoreCreate()**
+
+Steps to fix xSemaphoreCreate errors on mac computers:
+- Open Finder
+- At the top of your screen, click Go
+- Select Go to Folder
+- Type this: “~/Library/Arduino15/packages/arduino/hardware/renesas_uno/
+- Open the current version folder
+- Navigate through the following folders: **libraries** then **Arduino_FreeRTOS** then **src**
+- Open FreeRTOSConfig.h file with TextEdit or another text editor
+- Search for line that says “#define configUSE_MUTEXES 0”
+- Change this line to say “#define configUSE_MUTEXES 1”
+- Save file
+
+
+Steps to fix xSemaphoreCreate errors on windows computers:
+- Open File Explorer
+- Click on address bar at top and paste this line: C:\Users\YourUsername\AppData\Local\Arduino15\packages\arduino\hardware\renesas_uno\
+- Open the current version folder
+- Navigate through the following folders: **libraries** then **Arduino_FreeRTOS** then **src**
+- Open FreeRTOSConfig.h file with Notepad or another text editor
+- Search for line that says “#define configUSE_MUTEXES 0”
+- Change this line to say “#define configUSE_MUTEXES 1”
+- Save file
+
+--------------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------------------
 
 **Hardware Components & Pinouts:**
 -digital pin 0: entrance gate sensor
