@@ -9,6 +9,12 @@ left the spot at the end of the countdown.
 
 --------------------------------------------------------------------------------------------------------
 --------------------------------------------------------------------------------------------------------
+**Build Instructions:**
+- FreeRTOS library built in to the Arduino Uno R4 WiFi. Used to create RTOS tasks and used components like mutexes, semaphores, interrupts, and delays. This library is built into the Arduino Uno R4 WiFi, but we needed to change \#define configUSE\_MUTEXES to 1 instead of 0. This might already be changed to 1 for others, but it wasn't for us. Once you change it to 1, the code will compile and won't have an error on any line that uses a mutex. The line to change can be found in the FreeRTOSConfig.h file.
+- Servo library that can be downloaded in Arduino IDE from Arduino. Used to link servo motor to an object and control the motor arm. This library is named Servo by Michael Margolis and can be downloaded directly from the Arduino IDE.
+- U8g2lib library that is used to control the displays, like initializing them, changing the font and character positioning, and writing to them. This library is named U8g2 by oliver and can be downloaded directly from the Arduino IDE.
+--------------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------------------
 
 **Hardware Components & Pinouts:**
 -digital pin 0: entrance gate sensor
